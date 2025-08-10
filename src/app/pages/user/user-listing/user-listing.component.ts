@@ -1,6 +1,5 @@
 import { AfterViewInit, ChangeDetectorRef, Component, EventEmitter, OnDestroy, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { NgForm } from '@angular/forms';
-import { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { Observable } from 'rxjs';
 import { DataTablesResponse, IUserModel, UserService } from 'src/app/_fake/services/user-service';
 import { SweetAlertOptions } from 'sweetalert2';
@@ -30,8 +29,6 @@ export class UserListingComponent implements OnInit, AfterViewInit, OnDestroy {
   aUser: Observable<IUserModel>;
   userModel: IUserModel = { id: 0, name: '', email: '', role: '' };
 
-  @ViewChild('noticeSwal')
-  noticeSwal!: SwalComponent;
 
   swalOptions: SweetAlertOptions = {};
 
@@ -222,7 +219,8 @@ export class UserListingComponent implements OnInit, AfterViewInit, OnDestroy {
       }
     }, swalOptions);
     this.cdr.detectChanges();
-    this.noticeSwal.fire();
+  // TODO: Replace with alert or your own notification logic
+  alert('Notice!');
   }
 
   ngOnDestroy(): void {

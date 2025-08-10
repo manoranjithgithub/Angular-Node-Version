@@ -7,7 +7,6 @@ import { CrudModule } from 'src/app/modules/crud/crud.module';
 import { SharedModule } from 'src/app/_metronic/shared/shared.module';
 import { NgbCollapseModule, NgbDropdownModule, NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 
 
 
@@ -33,7 +32,6 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
     NgbDropdownModule,
     NgbCollapseModule,
     NgbTooltipModule,
-    SweetAlert2Module.forChild(),
   ]
 })
 export class UserModule { }

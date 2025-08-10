@@ -1,6 +1,5 @@
 import { AfterViewInit, ChangeDetectorRef, Component, EventEmitter, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { NgForm } from '@angular/forms';
-import { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { Observable } from 'rxjs';
 import { DataTablesResponse, IPermissionModel, PermissionService } from 'src/app/_fake/services/permission.service';
 import { SweetAlertOptions } from 'sweetalert2';
@@ -28,8 +27,6 @@ export class PermissionListingComponent implements OnInit, AfterViewInit, OnDest
   permission$: Observable<IPermissionModel>;
   permissionModel: IPermissionModel = { id: 0, name: '', };
 
-  @ViewChild('noticeSwal')
-  noticeSwal!: SwalComponent;
 
   swalOptions: SweetAlertOptions = {};
 
@@ -187,7 +184,8 @@ export class PermissionListingComponent implements OnInit, AfterViewInit, OnDest
       }
     }, swalOptions);
     this.cdr.detectChanges();
-    this.noticeSwal.fire();
+  // TODO: Replace with alert or your own notification logic
+  alert('Notice!');
   }
 
   ngOnDestroy(): void {

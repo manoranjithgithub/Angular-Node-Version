@@ -2,7 +2,6 @@ import { AfterViewInit, ChangeDetectorRef, Component, EventEmitter, OnDestroy, O
 import { NgForm } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { Observable } from 'rxjs';
 import { DataTablesResponse, IRoleModel, RoleService } from 'src/app/_fake/services/role.service';
 import { SweetAlertOptions } from 'sweetalert2';
@@ -29,8 +28,6 @@ export class RoleListingComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('formModal')
   formModal: TemplateRef<any>;
 
-  @ViewChild('noticeSwal')
-  noticeSwal!: SwalComponent;
 
   swalOptions: SweetAlertOptions = {};
 
@@ -186,7 +183,8 @@ export class RoleListingComponent implements OnInit, AfterViewInit, OnDestroy {
       }
     }, swalOptions);
     this.cdr.detectChanges();
-    this.noticeSwal.fire();
+  // TODO: Replace with alert or your own notification logic
+  alert('Notice!');
   }
 
   ngOnDestroy(): void {

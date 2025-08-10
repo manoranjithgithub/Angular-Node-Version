@@ -1,11 +1,9 @@
 import { AfterViewInit, Component, EventEmitter, Input, OnDestroy, OnInit, Output, Renderer2, TemplateRef, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbModal, NgbModalOptions, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { DataTableDirective } from 'angular-datatables';
 import { fromEvent } from 'rxjs';
 import { debounceTime, map } from 'rxjs/operators';
-import { SweetAlertOptions } from 'sweetalert2';
 
 @Component({
   selector: 'app-crud',
@@ -32,11 +30,6 @@ export class CrudComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild(DataTableDirective, { static: false })
   private datatableElement: DataTableDirective;
 
-  @ViewChild('deleteSwal')
-  public readonly deleteSwal!: SwalComponent;
-
-  @ViewChild('successSwal')
-  public readonly successSwal!: SwalComponent;
 
   private idInAction: number;
 
@@ -44,7 +37,6 @@ export class CrudComponent implements OnInit, AfterViewInit, OnDestroy {
     modalDialogClass: 'modal-dialog modal-dialog-centered mw-650px',
   };
 
-  swalOptions: SweetAlertOptions = { buttonsStyling: false };
 
   private modalRef: NgbModalRef;
 
@@ -63,7 +55,6 @@ export class CrudComponent implements OnInit, AfterViewInit, OnDestroy {
     };
     this.renderActionColumn();
 
-    this.setupSweetAlert();
 
     if (this.reload) {
       this.reload.subscribe(data => {
@@ -133,11 +124,11 @@ export class CrudComponent implements OnInit, AfterViewInit, OnDestroy {
             break;
 
           case 'delete':
-            this.deleteSwal.fire().then((clicked) => {
-              if (clicked.isConfirmed) {
-                this.successSwal.fire();
-              }
-            });
+            // TODO: Replace with plain sweetalert2 or your own confirmation logic
+            if (confirm('Are you sure to delete? This cannot be undone.')) {
+              // Show success message or handle delete
+              alert('Delete successfully!');
+            }
             break;
         }
       }
@@ -177,9 +168,4 @@ export class CrudComponent implements OnInit, AfterViewInit, OnDestroy {
       });
   }
 
-  setupSweetAlert() {
-    this.swalOptions = {
-      buttonsStyling: false,
-    };
-  }
 }
